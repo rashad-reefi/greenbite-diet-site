@@ -13,39 +13,49 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+
     @theme {
       --font-sans: "Cairo", sans-serif;
     }
   </style>
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
 </head>
-<body class="bg-white text-gray-800">
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
 
   <!-- Navbar -->
-  <header class="bg-white shadow-sm">
+  <header class="bg-white dark:bg-gray-800 shadow-sm">
     <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="text-2xl font-bold text-green-700">Green<span class="text-orange-500">Bite</span></a>
+      <a href="index.html" class="text-2xl font-bold text-green-700 dark:text-green-400">Green<span class="text-orange-500">Bite</span></a>
 
-      <ul class="hidden md:flex gap-8 font-medium">
-        <li><a href="index.html" class="hover:text-green-700">الرئيسية</a></li>
-        <li><a href="diets.html" class="text-green-700">الأنظمة الغذائية</a></li>
-        <li><a href="meal-plan.html" class="hover:text-green-700">خطة الوجبات</a></li>
-      </ul>
+      <div class="flex items-center gap-4">
+        <ul class="hidden md:flex gap-8 font-medium">
+          <li><a href="index.html" class="hover:text-green-700 dark:hover:text-green-400">الرئيسية</a></li>
+          <li><a href="diets.html" class="text-green-700 dark:text-green-400">الأنظمة الغذائية</a></li>
+          <li><a href="meal-plan.html" class="hover:text-green-700 dark:hover:text-green-400">خطة الوجبات</a></li>
+        </ul>
 
-      <button id="menu-button" class="md:hidden text-2xl" aria-label="فتح القائمة">&#9776;</button>
+        <button id="theme-button" class="text-xl" aria-label="تغيير الوضع الليلي">&#127769;</button>
+        <button id="menu-button" class="md:hidden text-2xl" aria-label="فتح القائمة">&#9776;</button>
+      </div>
     </nav>
 
     <ul id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 font-medium">
       <li><a href="index.html" class="block">الرئيسية</a></li>
-      <li><a href="diets.html" class="block text-green-700">الأنظمة الغذائية</a></li>
+      <li><a href="diets.html" class="block text-green-700 dark:text-green-400">الأنظمة الغذائية</a></li>
       <li><a href="meal-plan.html" class="block">خطة الوجبات</a></li>
     </ul>
   </header>
 
   <!-- Page title -->
-  <section class="bg-green-50">
+  <section class="bg-green-50 dark:bg-gray-800">
     <div class="max-w-6xl mx-auto px-4 py-14 text-center">
       <h1 class="text-4xl font-bold mb-3">أشهر الأنظمة الغذائية</h1>
-      <p class="text-gray-600 max-w-xl mx-auto">نظرة سريعة على ستة أنظمة غذائية معروفة: شو بتوكل فيها، لمين بتناسب، وشو لازم تنتبه إله.</p>
+      <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">نظرة سريعة على ستة أنظمة غذائية معروفة: شو بتوكل فيها، لمين بتناسب، وشو لازم تنتبه إله.</p>
     </div>
   </section>
 
@@ -53,67 +63,67 @@
   <section class="max-w-6xl mx-auto px-4 py-16">
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-      <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md">
+      <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">نظام البحر المتوسط</h2>
-          <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">سهل</span>
+          <span class="text-xs bg-green-100 text-green-700 dark:text-green-400 px-2 py-1 rounded-full">سهل</span>
         </div>
-        <p class="text-gray-600 mb-4">مأخوذ من طريقة أكل الناس بدول البحر المتوسط.</p>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">مأخوذ من طريقة أكل الناس بدول البحر المتوسط.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> خضرا، بقوليات، زيت زيتون، سمك، حبوب كاملة، مكسرات.</p>
         <p class="text-sm mb-1"><span class="font-semibold">قلّل:</span> اللحمة الحمرا، الحلويات، المشروبات المسكّرة.</p>
         <p class="text-sm"><span class="font-semibold">مفيد لـ:</span> صحة القلب وعادات أكل على المدى الطويل.</p>
       </div>
 
-      <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md">
+      <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">نظام داش (DASH)</h2>
           <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">متوسط</span>
         </div>
-        <p class="text-gray-600 mb-4">انعمل عشان يساعد الناس ينزّلوا ضغط الدم.</p>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">انعمل عشان يساعد الناس ينزّلوا ضغط الدم.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> فاكهة، خضرا، ألبان قليلة الدسم، حبوب كاملة.</p>
         <p class="text-sm mb-1"><span class="font-semibold">قلّل:</span> الملح، اللحوم المصنّعة، المشروبات المسكّرة.</p>
         <p class="text-sm"><span class="font-semibold">مفيد لـ:</span> ضغط الدم.</p>
       </div>
 
-      <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md">
+      <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">النظام المرن</h2>
-          <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">سهل</span>
+          <span class="text-xs bg-green-100 text-green-700 dark:text-green-400 px-2 py-1 rounded-full">سهل</span>
         </div>
-        <p class="text-gray-600 mb-4">أغلبه نباتي، بس مسموح باللحمة والسمك من فترة لفترة.</p>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">أغلبه نباتي، بس مسموح باللحمة والسمك من فترة لفترة.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> أكل نباتي أغلب الأيام، ولحمة كم مرة بالأسبوع.</p>
         <p class="text-sm mb-1"><span class="font-semibold">قلّل:</span> ما في إشي ممنوع بالمرة.</p>
         <p class="text-sm"><span class="font-semibold">مفيد لـ:</span> المبتدئين وتوفير الفلوس.</p>
       </div>
 
-      <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md">
+      <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">النظام النباتي</h2>
           <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">متوسط</span>
         </div>
-        <p class="text-gray-600 mb-4">أكل من النباتات بس، وبدون تصنيع كتير.</p>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">أكل من النباتات بس، وبدون تصنيع كتير.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> فول، عدس، توفو، حبوب، فاكهة، خضرا.</p>
         <p class="text-sm mb-1"><span class="font-semibold">ابعد عن:</span> كل المنتجات الحيوانية.</p>
         <p class="text-sm"><span class="font-semibold">ملحوظة:</span> رح تحتاج مكمّل فيتامين B12.</p>
       </div>
 
-      <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md">
+      <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">الصيام المتقطع</h2>
           <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">متوسط</span>
         </div>
-        <p class="text-gray-600 mb-4">بتوكل بساعات معيّنة بس، مثلًا من 10 الصبح لـ 6 المسا.</p>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">بتوكل بساعات معيّنة بس، مثلًا من 10 الصبح لـ 6 المسا.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> وجبات صحية عادية جوّا الوقت المحدد.</p>
         <p class="text-sm mb-1"><span class="font-semibold">ابعد عن:</span> الأكل بالليل متأخر.</p>
         <p class="text-sm"><span class="font-semibold">ملحوظة:</span> مش مناسب لكل الناس.</p>
       </div>
 
-      <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md">
+      <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">الكيتو</h2>
           <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">صعب</span>
         </div>
-        <p class="text-gray-600 mb-4">نظام قليل كتير بالنشويات وعالي بالدهون.</p>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">نظام قليل كتير بالنشويات وعالي بالدهون.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> لحمة، سمك، بيض، جبنة، مكسرات، خضرا ورقية.</p>
         <p class="text-sm mb-1"><span class="font-semibold">ابعد عن:</span> الخبز، الرز، المعكرونة، السكر، وأغلب الفواكه.</p>
         <p class="text-sm"><span class="font-semibold">ملحوظة:</span> استشير الدكتور قبل ما تبلّش.</p>
@@ -123,10 +133,10 @@
   </section>
 
   <!-- Comparison table -->
-  <section class="bg-gray-50 py-16">
+  <section class="bg-gray-50 dark:bg-gray-900 py-16">
     <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-3xl font-bold mb-8 text-center">مقارنة سريعة</h2>
-      <div class="overflow-x-auto bg-white rounded-xl shadow-sm">
+      <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-sm">
         <table class="w-full text-right">
           <thead class="bg-green-700 text-white">
             <tr>
@@ -136,7 +146,7 @@
               <th class="p-4">مناسب لـ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-200">
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
             <tr><td class="p-4 font-medium">البحر المتوسط</td><td class="p-4">سهل</td><td class="p-4">متوسطة</td><td class="p-4">صحة القلب</td></tr>
             <tr><td class="p-4 font-medium">داش (DASH)</td><td class="p-4">متوسط</td><td class="p-4">متوسطة</td><td class="p-4">ضغط الدم</td></tr>
             <tr><td class="p-4 font-medium">النظام المرن</td><td class="p-4">سهل</td><td class="p-4">قليلة</td><td class="p-4">المبتدئين</td></tr>
@@ -146,12 +156,12 @@
           </tbody>
         </table>
       </div>
-      <p class="text-sm text-gray-500 mt-4 text-center">استشير دكتور أو أخصائي تغذية قبل ما تغيّر أكلك بشكل كبير.</p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-4 text-center">استشير دكتور أو أخصائي تغذية قبل ما تغيّر أكلك بشكل كبير.</p>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-900 text-gray-400">
+  <footer class="bg-gray-900 dark:bg-black text-gray-400">
     <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4 text-sm">
       <p>&copy; 2026 GreenBite. جميع الحقوق محفوظة.</p>
       <p>المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>

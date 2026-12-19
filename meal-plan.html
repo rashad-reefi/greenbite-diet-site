@@ -13,46 +13,56 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+
     @theme {
       --font-sans: "Cairo", sans-serif;
     }
   </style>
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
 </head>
-<body class="bg-white text-gray-800">
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
 
   <!-- Navbar -->
-  <header class="bg-white shadow-sm">
+  <header class="bg-white dark:bg-gray-800 shadow-sm">
     <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="text-2xl font-bold text-green-700">Green<span class="text-orange-500">Bite</span></a>
+      <a href="index.html" class="text-2xl font-bold text-green-700 dark:text-green-400">Green<span class="text-orange-500">Bite</span></a>
 
-      <ul class="hidden md:flex gap-8 font-medium">
-        <li><a href="index.html" class="hover:text-green-700">الرئيسية</a></li>
-        <li><a href="diets.html" class="hover:text-green-700">الأنظمة الغذائية</a></li>
-        <li><a href="meal-plan.html" class="text-green-700">خطة الوجبات</a></li>
-      </ul>
+      <div class="flex items-center gap-4">
+        <ul class="hidden md:flex gap-8 font-medium">
+          <li><a href="index.html" class="hover:text-green-700 dark:hover:text-green-400">الرئيسية</a></li>
+          <li><a href="diets.html" class="hover:text-green-700 dark:hover:text-green-400">الأنظمة الغذائية</a></li>
+          <li><a href="meal-plan.html" class="text-green-700 dark:text-green-400">خطة الوجبات</a></li>
+        </ul>
 
-      <button id="menu-button" class="md:hidden text-2xl" aria-label="فتح القائمة">&#9776;</button>
+        <button id="theme-button" class="text-xl" aria-label="تغيير الوضع الليلي">&#127769;</button>
+        <button id="menu-button" class="md:hidden text-2xl" aria-label="فتح القائمة">&#9776;</button>
+      </div>
     </nav>
 
     <ul id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 font-medium">
       <li><a href="index.html" class="block">الرئيسية</a></li>
       <li><a href="diets.html" class="block">الأنظمة الغذائية</a></li>
-      <li><a href="meal-plan.html" class="block text-green-700">خطة الوجبات</a></li>
+      <li><a href="meal-plan.html" class="block text-green-700 dark:text-green-400">خطة الوجبات</a></li>
     </ul>
   </header>
 
   <!-- Page title -->
-  <section class="bg-green-50">
+  <section class="bg-green-50 dark:bg-gray-800">
     <div class="max-w-6xl mx-auto px-4 py-14 text-center">
       <h1 class="text-4xl font-bold mb-3">أسبوع من الأكل الصحي</h1>
-      <p class="text-gray-600 max-w-xl mx-auto">خطة وجبات بسيطة لسبع أيام على نظام البحر المتوسط. وصفات سهلة، ومكونات بتلاقيها بأي سوبرماركت، واللي بضل من العشا بصير غدا تاني يوم.</p>
+      <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">خطة وجبات بسيطة لسبع أيام على نظام البحر المتوسط. وصفات سهلة، ومكونات بتلاقيها بأي سوبرماركت، واللي بضل من العشا بصير غدا تاني يوم.</p>
     </div>
   </section>
 
   <!-- Weekly table -->
   <section class="max-w-6xl mx-auto px-4 py-16">
     <h2 class="text-3xl font-bold mb-8">منيو الأسبوع</h2>
-    <div class="overflow-x-auto rounded-xl border border-gray-200">
+    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
       <table class="w-full text-right min-w-[640px]">
         <thead class="bg-green-700 text-white">
           <tr>
@@ -62,45 +72,45 @@
             <th class="p-4">العشا</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200">
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
           <tr>
-            <td class="p-4 font-semibold text-green-700">السبت</td>
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">السبت</td>
             <td class="p-4">شوفان بالتفاح والقرفة</td>
             <td class="p-4">حمص وجزر وخبز عربي</td>
             <td class="p-4">شوربة فاصوليا بالبندورة</td>
           </tr>
-          <tr class="bg-gray-50">
-            <td class="p-4 font-semibold text-green-700">الأحد</td>
+          <tr class="bg-gray-50 dark:bg-gray-900">
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">الأحد</td>
             <td class="p-4">لبن بالتوت</td>
             <td class="p-4">باقي الشوربة</td>
             <td class="p-4">عدس أحمر بالرز والسبانخ</td>
           </tr>
           <tr>
-            <td class="p-4 font-semibold text-green-700">الاثنين</td>
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">الاثنين</td>
             <td class="p-4">توست بزبدة الفول السوداني</td>
             <td class="p-4">باقي العدس مع بيضة</td>
             <td class="p-4">معكرونة بالسردين والليمون</td>
           </tr>
-          <tr class="bg-gray-50">
-            <td class="p-4 font-semibold text-green-700">الثلاثاء</td>
+          <tr class="bg-gray-50 dark:bg-gray-900">
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">الثلاثاء</td>
             <td class="p-4">شوفان بالموز</td>
             <td class="p-4">سلطة حمص بجبنة فيتا</td>
             <td class="p-4">صينية جاج بالخضرا في الفرن</td>
           </tr>
           <tr>
-            <td class="p-4 font-semibold text-green-700">الأربعاء</td>
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">الأربعاء</td>
             <td class="p-4">لبن بالعسل والجوز</td>
             <td class="p-4">باقي الجاج بساندويشة</td>
             <td class="p-4">خبز وجبنة وزيتون وسلطة</td>
           </tr>
-          <tr class="bg-gray-50">
-            <td class="p-4 font-semibold text-green-700">الخميس</td>
+          <tr class="bg-gray-50 dark:bg-gray-900">
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">الخميس</td>
             <td class="p-4">شكشوكة</td>
             <td class="p-4">شوربة خضرا</td>
             <td class="p-4">سمك بالفرن مع برغل وكوسا</td>
           </tr>
           <tr>
-            <td class="p-4 font-semibold text-green-700">الجمعة</td>
+            <td class="p-4 font-semibold text-green-700 dark:text-green-400">الجمعة</td>
             <td class="p-4">شوفان بالحليب والتمر</td>
             <td class="p-4">سلطة برغل (تبولة)</td>
             <td class="p-4">عجة بالخضرا وسلطة خضرا</td>
@@ -111,10 +121,10 @@
   </section>
 
   <!-- Tips + shopping list -->
-  <section class="bg-gray-50 py-16">
+  <section class="bg-gray-50 dark:bg-gray-900 py-16">
     <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8">
 
-      <div class="bg-white rounded-xl p-8 shadow-sm">
+      <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-sm">
         <h2 class="text-2xl font-bold mb-6">تقسيم الصحن</h2>
         <ul class="space-y-4">
           <li class="flex gap-4 items-start">
@@ -136,12 +146,12 @@
         </ul>
       </div>
 
-      <div class="bg-white rounded-xl p-8 shadow-sm">
+      <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-sm">
         <h2 class="text-2xl font-bold mb-6">قائمة الأغراض</h2>
         <div class="grid grid-cols-2 gap-6">
           <div>
-            <h3 class="font-semibold text-green-700 mb-2">خضرا وفواكه</h3>
-            <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">خضرا وفواكه</h3>
+            <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1">
               <li>سبانخ</li>
               <li>بندورة</li>
               <li>جزر</li>
@@ -151,8 +161,8 @@
             </ul>
           </div>
           <div>
-            <h3 class="font-semibold text-green-700 mb-2">المونة</h3>
-            <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">المونة</h3>
+            <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1">
               <li>شوفان</li>
               <li>عدس أحمر</li>
               <li>حمص</li>
@@ -162,8 +172,8 @@
             </ul>
           </div>
           <div>
-            <h3 class="font-semibold text-green-700 mb-2">التلاجة</h3>
-            <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">التلاجة</h3>
+            <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1">
               <li>لبن</li>
               <li>بيض</li>
               <li>جبنة فيتا</li>
@@ -171,8 +181,8 @@
             </ul>
           </div>
           <div>
-            <h3 class="font-semibold text-green-700 mb-2">إشيا تانية</h3>
-            <ul class="list-disc list-inside text-gray-600 space-y-1">
+            <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">إشيا تانية</h3>
+            <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1">
               <li>سردين (علبة)</li>
               <li>سمك فيليه</li>
               <li>جوز</li>
@@ -188,12 +198,12 @@
   <!-- Call to action -->
   <section class="max-w-6xl mx-auto px-4 py-16 text-center">
     <h2 class="text-3xl font-bold mb-3">محتار شو النظام اللي بناسبك؟</h2>
-    <p class="text-gray-600 mb-8">شوف قائمة أشهر الأنظمة الغذائية وقارن بينها.</p>
+    <p class="text-gray-600 dark:text-gray-300 mb-8">شوف قائمة أشهر الأنظمة الغذائية وقارن بينها.</p>
     <a href="diets.html" class="inline-block bg-green-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-800">قارن الأنظمة</a>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-900 text-gray-400">
+  <footer class="bg-gray-900 dark:bg-black text-gray-400">
     <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4 text-sm">
       <p>&copy; 2026 GreenBite. جميع الحقوق محفوظة.</p>
       <p>المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>
