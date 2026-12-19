@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenBite - الأكل الصحي ببساطة</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Cairo", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-green-700">Green<span class="text-orange-500">Bite</span></a>
+
+      <ul class="hidden md:flex gap-8 font-medium">
+        <li><a href="index.html" class="text-green-700">الرئيسية</a></li>
+        <li><a href="diets.html" class="hover:text-green-700">الأنظمة الغذائية</a></li>
+        <li><a href="meal-plan.html" class="hover:text-green-700">خطة الوجبات</a></li>
+      </ul>
+
+      <button id="menu-button" class="md:hidden text-2xl" aria-label="فتح القائمة">&#9776;</button>
+    </nav>
+
+    <ul id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 font-medium">
+      <li><a href="index.html" class="block text-green-700">الرئيسية</a></li>
+      <li><a href="diets.html" class="block">الأنظمة الغذائية</a></li>
+      <li><a href="meal-plan.html" class="block">خطة الوجبات</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-green-50">
+    <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-orange-500 font-semibold mb-2">الأكل الصحي ببساطة</p>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-5">اختر النظام <span class="text-green-700">المناسب لحياتك</span></h1>
+        <p class="text-gray-600 mb-8 leading-loose">تعرّف على أشهر الأنظمة الغذائية، وشوف كيف بكون أسبوع كامل من الوجبات الصحية، واختار تغييرات بسيطة بتقدر تكمّل عليها.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="diets.html" class="bg-green-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-800">تصفّح الأنظمة</a>
+          <a href="meal-plan.html" class="border border-green-700 text-green-700 px-6 py-3 rounded-lg font-medium hover:bg-green-700 hover:text-white">شوف خطة الوجبات</a>
+        </div>
+      </div>
+
+      <!-- Simple plate drawing -->
+      <div class="flex justify-center">
+        <svg viewBox="0 0 300 300" class="w-72 md:w-80" role="img" aria-label="صحن صحي: نصه خضرا، وربعه نشويات، وربعه بروتين">
+          <circle cx="150" cy="150" r="145" fill="#ffffff" stroke="#e5e7eb" stroke-width="2" />
+          <!-- خضرا: النص اليمين -->
+          <path d="M150 30 A120 120 0 0 1 150 270 Z" fill="#4ade80" />
+          <!-- نشويات: الربع الشمال فوق -->
+          <path d="M150 30 A120 120 0 0 0 30 150 L150 150 Z" fill="#fcd34d" />
+          <!-- بروتين: الربع الشمال تحت -->
+          <path d="M150 150 L30 150 A120 120 0 0 0 150 270 Z" fill="#fb923c" />
+          <text x="210" y="157" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff">خضرا</text>
+          <text x="100" y="112" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2937">نشويات</text>
+          <text x="100" y="200" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">بروتين</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why section -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-3">ليش تاكل أكل صحي؟</h2>
+    <p class="text-gray-600 text-center mb-12 max-w-xl mx-auto">الأكل الصحي مش لازم يكون معقّد. شوية عادات بسيطة بتفرق معك كتير.</p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl border border-gray-200 hover:shadow-md">
+        <div class="w-12 h-12 rounded-lg bg-green-100 text-green-700 flex items-center justify-center text-xl font-bold mb-4">1</div>
+        <h3 class="text-xl font-semibold mb-2">طاقة أكتر</h3>
+        <p class="text-gray-600">الأكل الطبيعي بشبّعك وقت أطول، فما بتحس بتعب وخمول بعد الضهر.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-200 hover:shadow-md">
+        <div class="w-12 h-12 rounded-lg bg-orange-100 text-orange-500 flex items-center justify-center text-xl font-bold mb-4">2</div>
+        <h3 class="text-xl font-semibold mb-2">قلب سليم</h3>
+        <p class="text-gray-600">الخضرا والبقوليات والسمك وتقليل الملح، كلها إشيا مفيدة لصحة القلب.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-200 hover:shadow-md">
+        <div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold mb-4">3</div>
+        <h3 class="text-xl font-semibold mb-2">توفير فلوس</h3>
+        <p class="text-gray-600">الأكل البسيط بالبيت غالبًا أرخص بكتير من المطاعم والتوصيل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular diets -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-10">
+        <h2 class="text-3xl font-bold">أشهر الأنظمة الغذائية</h2>
+        <a href="diets.html" class="text-green-700 font-medium hover:underline">عرض الكل &larr;</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div class="h-2 bg-green-600"></div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">نظام البحر المتوسط</h3>
+            <p class="text-gray-600 mb-4">خضرا وبقوليات وزيت زيتون وسمك وحبوب كاملة. من أكتر الأنظمة اللي انعمل عليها دراسات.</p>
+            <span class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full">سهل تلتزم فيه</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div class="h-2 bg-orange-500"></div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">نظام داش (DASH)</h3>
+            <p class="text-gray-600 mb-4">معمول مخصوص عشان يساعد بتنزيل ضغط الدم، فيه فواكه وخضرا كتير وملح أقل.</p>
+            <span class="text-sm bg-orange-100 text-orange-600 px-3 py-1 rounded-full">مفيد للقلب</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div class="h-2 bg-amber-400"></div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">النظام المرن</h3>
+            <p class="text-gray-600 mb-4">أغلبه أكل نباتي، مع لحمة أو سمك من فترة لفترة. مرن وموفّر.</p>
+            <span class="text-sm bg-amber-100 text-amber-700 px-3 py-1 rounded-full">مناسب للمبتدئين</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="bg-green-700 text-white rounded-2xl p-8 md:p-12 text-center">
+      <h2 class="text-3xl font-bold mb-3">خُد خطة وجبات أسبوعية ببلاش</h2>
+      <p class="text-green-100 mb-8">قائمة أغراض وحدة وسبع وجبات عشا سهلة، بتوصلك عالإيميل كل يوم أحد.</p>
+      <form id="signup-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input type="email" required placeholder="إيميلك" class="flex-1 px-4 py-3 rounded-lg bg-white text-gray-800 outline-none">
+        <button type="submit" class="bg-orange-500 px-6 py-3 rounded-lg font-medium hover:bg-orange-600">اشترك</button>
+      </form>
+      <p id="form-message" class="mt-4 text-green-100"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4 text-sm">
+      <p>&copy; 2026 GreenBite. جميع الحقوق محفوظة.</p>
+      <p>المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
