@@ -6,17 +6,6 @@ menuButton.addEventListener("click", function () {
   mobileMenu.classList.toggle("hidden");
 });
 
-// Contact / newsletter form
-const form = document.getElementById("signup-form");
-
-if (form) {
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    document.getElementById("form-message").textContent = "شكرًا! انسجّل اشتراكك.";
-    form.reset();
-  });
-}
-
 // Back to top button (appears at the end of the page)
 const topButton = document.getElementById("top-button");
 
