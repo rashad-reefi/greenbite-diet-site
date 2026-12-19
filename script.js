@@ -38,18 +38,12 @@ topButton.addEventListener("click", function () {
 // Dark mode button
 const themeButton = document.getElementById("theme-button");
 
-if (document.documentElement.classList.contains("dark")) {
-  themeButton.textContent = "☀️";
-}
-
 themeButton.addEventListener("click", function () {
   document.documentElement.classList.toggle("dark");
 
   if (document.documentElement.classList.contains("dark")) {
     localStorage.setItem("theme", "dark");
-    themeButton.textContent = "☀️";
   } else {
     localStorage.setItem("theme", "light");
-    themeButton.textContent = "🌙";
   }
 });
