@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الأنظمة الغذائية - GreenBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +29,7 @@
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
 
   <!-- Navbar -->
-  <header class="bg-white dark:bg-gray-800 shadow-sm">
+  <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm">
     <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="index.html" class="text-2xl font-bold text-green-700 dark:text-green-400">Green<span class="text-orange-500">Bite</span></a>
 
@@ -37,6 +38,8 @@
           <li><a href="index.html" class="hover:text-green-700 dark:hover:text-green-400">الرئيسية</a></li>
           <li><a href="diets.html" class="text-green-700 dark:text-green-400">الأنظمة الغذائية</a></li>
           <li><a href="meal-plan.html" class="hover:text-green-700 dark:hover:text-green-400">خطة الوجبات</a></li>
+      <li><a href="contact.html" class="block">تواصل معنا</a></li>
+          <li><a href="contact.html" class="hover:text-green-700 dark:hover:text-green-400">تواصل معنا</a></li>
         </ul>
 
         <!-- زر الوضع الليلي: القمر بيبين بالعادي، والشمس بتبين بالليلي -->
@@ -81,6 +84,7 @@
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> خضرا، بقوليات، زيت زيتون، سمك، حبوب كاملة، مكسرات.</p>
         <p class="text-sm mb-1"><span class="font-semibold">قلّل:</span> اللحمة الحمرا، الحلويات، المشروبات المسكّرة.</p>
         <p class="text-sm"><span class="font-semibold">مفيد لـ:</span> صحة القلب وعادات أكل على المدى الطويل.</p>
+        <a href="meal-plan.html?diet=mediterranean" class="inline-block mt-4 text-green-700 dark:text-green-400 font-medium hover:underline">شوف خطة الوجبات &larr;</a>
       </div>
 
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
@@ -92,6 +96,7 @@
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> فاكهة، خضرا، ألبان قليلة الدسم، حبوب كاملة.</p>
         <p class="text-sm mb-1"><span class="font-semibold">قلّل:</span> الملح، اللحوم المصنّعة، المشروبات المسكّرة.</p>
         <p class="text-sm"><span class="font-semibold">مفيد لـ:</span> ضغط الدم.</p>
+        <a href="meal-plan.html?diet=dash" class="inline-block mt-4 text-green-700 dark:text-green-400 font-medium hover:underline">شوف خطة الوجبات &larr;</a>
       </div>
 
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
@@ -103,6 +108,7 @@
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> أكل نباتي أغلب الأيام، ولحمة كم مرة بالأسبوع.</p>
         <p class="text-sm mb-1"><span class="font-semibold">قلّل:</span> ما في إشي ممنوع بالمرة.</p>
         <p class="text-sm"><span class="font-semibold">مفيد لـ:</span> المبتدئين وتوفير الفلوس.</p>
+        <a href="meal-plan.html?diet=flexitarian" class="inline-block mt-4 text-green-700 dark:text-green-400 font-medium hover:underline">شوف خطة الوجبات &larr;</a>
       </div>
 
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
@@ -114,6 +120,7 @@
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> فول، عدس، توفو، حبوب، فاكهة، خضرا.</p>
         <p class="text-sm mb-1"><span class="font-semibold">ابعد عن:</span> كل المنتجات الحيوانية.</p>
         <p class="text-sm"><span class="font-semibold">ملحوظة:</span> رح تحتاج مكمّل فيتامين B12.</p>
+        <a href="meal-plan.html?diet=vegan" class="inline-block mt-4 text-green-700 dark:text-green-400 font-medium hover:underline">شوف خطة الوجبات &larr;</a>
       </div>
 
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
@@ -125,6 +132,7 @@
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> وجبات صحية عادية جوّا الوقت المحدد.</p>
         <p class="text-sm mb-1"><span class="font-semibold">ابعد عن:</span> الأكل بالليل متأخر.</p>
         <p class="text-sm"><span class="font-semibold">ملحوظة:</span> مش مناسب لكل الناس.</p>
+        <a href="meal-plan.html?diet=fasting" class="inline-block mt-4 text-green-700 dark:text-green-400 font-medium hover:underline">شوف خطة الوجبات &larr;</a>
       </div>
 
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-md">
@@ -136,6 +144,7 @@
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> لحمة، سمك، بيض، جبنة، مكسرات، خضرا ورقية.</p>
         <p class="text-sm mb-1"><span class="font-semibold">ابعد عن:</span> الخبز، الرز، المعكرونة، السكر، وأغلب الفواكه.</p>
         <p class="text-sm"><span class="font-semibold">ملحوظة:</span> استشير الدكتور قبل ما تبلّش.</p>
+        <a href="meal-plan.html?diet=keto" class="inline-block mt-4 text-green-700 dark:text-green-400 font-medium hover:underline">شوف خطة الوجبات &larr;</a>
       </div>
 
     </div>
@@ -171,14 +180,15 @@
 
   <!-- Footer -->
   <footer class="bg-gray-900 dark:bg-black text-gray-400">
-    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
       <p>&copy; 2026 GreenBite. جميع الحقوق محفوظة.</p>
-      <p>المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>
+      <p dir="ltr">Designed &amp; developed by <span class="text-green-400 font-semibold">Rashad Elreefi</span></p>
     </div>
+    <p class="border-t border-gray-800 text-center text-xs px-4 pt-4 pb-20 md:pb-4">المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>
   </footer>
 
   <!-- زر الرجوع لأول الصفحة -->
-  <button id="top-button" class="hidden fixed bottom-6 left-6 w-12 h-12 rounded-full bg-green-700 text-white text-xl shadow-lg hover:bg-green-800" aria-label="ارجع لأول الصفحة">&uarr;</button>
+  <button id="top-button" class="hidden fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-green-700 text-white text-xl shadow-lg hover:bg-green-800" aria-label="ارجع لأول الصفحة">&uarr;</button>
 
   <script src="script.js"></script>
 </body>

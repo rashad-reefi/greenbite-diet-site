@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>خطة الوجبات - GreenBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +29,7 @@
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
 
   <!-- Navbar -->
-  <header class="bg-white dark:bg-gray-800 shadow-sm">
+  <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm">
     <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="index.html" class="text-2xl font-bold text-green-700 dark:text-green-400">Green<span class="text-orange-500">Bite</span></a>
 
@@ -37,6 +38,8 @@
           <li><a href="index.html" class="hover:text-green-700 dark:hover:text-green-400">الرئيسية</a></li>
           <li><a href="diets.html" class="hover:text-green-700 dark:hover:text-green-400">الأنظمة الغذائية</a></li>
           <li><a href="meal-plan.html" class="text-green-700 dark:text-green-400">خطة الوجبات</a></li>
+      <li><a href="contact.html" class="block">تواصل معنا</a></li>
+          <li><a href="contact.html" class="hover:text-green-700 dark:hover:text-green-400">تواصل معنا</a></li>
         </ul>
 
         <!-- زر الوضع الليلي: القمر بيبين بالعادي، والشمس بتبين بالليلي -->
@@ -64,24 +67,38 @@
   <section class="bg-green-50 dark:bg-gray-800">
     <div class="max-w-6xl mx-auto px-4 py-14 text-center">
       <h1 class="text-4xl font-bold mb-3">أسبوع من الأكل الصحي</h1>
-      <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">خطة وجبات بسيطة لسبع أيام على نظام البحر المتوسط. وصفات سهلة، ومكونات بتلاقيها بأي سوبرماركت، واللي بضل من العشا بصير غدا تاني يوم.</p>
+      <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">خطة وجبات بسيطة لسبع أيام. اختار النظام اللي بدك ياه، والجدول بيتغيّر حسبه.</p>
     </div>
   </section>
 
   <!-- Weekly table -->
   <section class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold mb-8">منيو الأسبوع</h2>
+    <h2 class="text-3xl font-bold mb-6">اختار النظام</h2>
+
+    <!-- أزرار الأنظمة: كل زر عليه data-diet، والجافاسكريبت بيعرض الخطة تبعته -->
+    <div class="flex flex-wrap gap-3 mb-10">
+      <button data-diet="mediterranean" class="diet-button px-4 py-2 rounded-full border border-green-700 font-medium hover:bg-green-700 hover:text-white bg-green-700 text-white">البحر المتوسط</button>
+      <button data-diet="dash" class="diet-button px-4 py-2 rounded-full border border-green-700 font-medium hover:bg-green-700 hover:text-white">داش (DASH)</button>
+      <button data-diet="flexitarian" class="diet-button px-4 py-2 rounded-full border border-green-700 font-medium hover:bg-green-700 hover:text-white">النظام المرن</button>
+      <button data-diet="vegan" class="diet-button px-4 py-2 rounded-full border border-green-700 font-medium hover:bg-green-700 hover:text-white">النباتي</button>
+      <button data-diet="fasting" class="diet-button px-4 py-2 rounded-full border border-green-700 font-medium hover:bg-green-700 hover:text-white">الصيام المتقطع</button>
+      <button data-diet="keto" class="diet-button px-4 py-2 rounded-full border border-green-700 font-medium hover:bg-green-700 hover:text-white">الكيتو</button>
+    </div>
+
+    <h3 id="plan-title" class="text-2xl font-bold mb-2">منيو الأسبوع: البحر المتوسط</h3>
+    <p id="plan-desc" class="text-gray-600 dark:text-gray-300 mb-6">خضرا وبقوليات وزيت زيتون وسمك، واللي بضل من العشا بصير غدا تاني يوم.</p>
+
     <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
       <table class="w-full text-right min-w-[640px]">
         <thead class="bg-green-700 text-white">
-          <tr>
+          <tr id="plan-head">
             <th class="p-4">اليوم</th>
             <th class="p-4">الفطور</th>
             <th class="p-4">الغدا</th>
             <th class="p-4">العشا</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+        <tbody id="plan-body" class="divide-y divide-gray-200 dark:divide-gray-700">
           <tr>
             <td class="p-4 font-semibold text-green-700 dark:text-green-400">السبت</td>
             <td class="p-4">شوفان بالتفاح والقرفة</td>
@@ -156,7 +173,7 @@
       </div>
 
       <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-sm">
-        <h2 class="text-2xl font-bold mb-6">قائمة الأغراض</h2>
+        <h2 class="text-2xl font-bold mb-6">قائمة أغراض أساسية</h2>
         <div class="grid grid-cols-2 gap-6">
           <div>
             <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">خضرا وفواكه</h3>
@@ -213,14 +230,15 @@
 
   <!-- Footer -->
   <footer class="bg-gray-900 dark:bg-black text-gray-400">
-    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
       <p>&copy; 2026 GreenBite. جميع الحقوق محفوظة.</p>
-      <p>المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>
+      <p dir="ltr">Designed &amp; developed by <span class="text-green-400 font-semibold">Rashad Elreefi</span></p>
     </div>
+    <p class="border-t border-gray-800 text-center text-xs px-4 pt-4 pb-20 md:pb-4">المعلومات بالموقع للتوعية بس، ومش بديل عن استشارة الدكتور.</p>
   </footer>
 
   <!-- زر الرجوع لأول الصفحة -->
-  <button id="top-button" class="hidden fixed bottom-6 left-6 w-12 h-12 rounded-full bg-green-700 text-white text-xl shadow-lg hover:bg-green-800" aria-label="ارجع لأول الصفحة">&uarr;</button>
+  <button id="top-button" class="hidden fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-green-700 text-white text-xl shadow-lg hover:bg-green-800" aria-label="ارجع لأول الصفحة">&uarr;</button>
 
   <script src="script.js"></script>
 </body>
