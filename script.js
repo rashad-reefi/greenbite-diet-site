@@ -17,11 +17,14 @@ if (form) {
   });
 }
 
-// Back to top button
+// Back to top button (appears at the end of the page)
 const topButton = document.getElementById("top-button");
 
 window.addEventListener("scroll", function () {
-  if (window.scrollY > 300) {
+  // Show the button only when the user reaches the bottom of the page
+  const atBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 50;
+
+  if (atBottom) {
     topButton.classList.remove("hidden");
   } else {
     topButton.classList.add("hidden");
