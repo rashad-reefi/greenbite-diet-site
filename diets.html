@@ -19,6 +19,19 @@
     @theme {
       --font-sans: "Cairo", sans-serif;
     }
+
+    /* ألوان الوضع الليلي: رمادي مايل للأخضر الغامق بدل الرمادي الجاهز، عشان يمشي مع لون الموقع */
+    .dark {
+      color-scheme: dark;
+      --color-gray-950: #0a100c;
+      --color-gray-900: #0f1712;
+      --color-gray-800: #17221b;
+      --color-gray-700: #24342a;
+      --color-gray-600: #36493d;
+      --color-gray-400: #98aa9e;
+      --color-gray-300: #c2cec5;
+      --color-gray-100: #edf2ea;
+    }
   </style>
   <script>
     try {
@@ -80,7 +93,7 @@
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-gray-800 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">نظام البحر المتوسط</h2>
-          <span class="text-xs bg-green-100 text-green-700 dark:text-green-400 px-2 py-1 rounded-full">سهل</span>
+          <span class="text-xs bg-green-100 text-green-700 dark:bg-green-400/10 dark:text-green-300 px-2 py-1 rounded-full">سهل</span>
         </div>
         <p class="text-gray-600 dark:text-gray-300 mb-4">مأخوذ من طريقة أكل الناس بدول البحر المتوسط.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> خضرا، بقوليات، زيت زيتون، سمك، حبوب كاملة، مكسرات.</p>
@@ -92,7 +105,7 @@
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-gray-800 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">نظام داش (DASH)</h2>
-          <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">متوسط</span>
+          <span class="text-xs bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300 px-2 py-1 rounded-full">متوسط</span>
         </div>
         <p class="text-gray-600 dark:text-gray-300 mb-4">انعمل عشان يساعد الناس ينزّلوا ضغط الدم.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> فاكهة، خضرا، ألبان قليلة الدسم، حبوب كاملة.</p>
@@ -104,7 +117,7 @@
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-gray-800 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">النظام المرن</h2>
-          <span class="text-xs bg-green-100 text-green-700 dark:text-green-400 px-2 py-1 rounded-full">سهل</span>
+          <span class="text-xs bg-green-100 text-green-700 dark:bg-green-400/10 dark:text-green-300 px-2 py-1 rounded-full">سهل</span>
         </div>
         <p class="text-gray-600 dark:text-gray-300 mb-4">أغلبه نباتي، بس مسموح باللحمة والسمك من فترة لفترة.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> أكل نباتي أغلب الأيام، ولحمة كم مرة بالأسبوع.</p>
@@ -116,7 +129,7 @@
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-gray-800 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">النظام النباتي</h2>
-          <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">متوسط</span>
+          <span class="text-xs bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300 px-2 py-1 rounded-full">متوسط</span>
         </div>
         <p class="text-gray-600 dark:text-gray-300 mb-4">أكل من النباتات بس، وبدون تصنيع كتير.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> فول، عدس، توفو، حبوب، فاكهة، خضرا.</p>
@@ -128,7 +141,7 @@
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-gray-800 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">الصيام المتقطع</h2>
-          <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">متوسط</span>
+          <span class="text-xs bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300 px-2 py-1 rounded-full">متوسط</span>
         </div>
         <p class="text-gray-600 dark:text-gray-300 mb-4">بتوكل بساعات معيّنة بس، مثلًا من 10 الصبح لـ 6 المسا.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> وجبات صحية عادية جوّا الوقت المحدد.</p>
@@ -140,7 +153,7 @@
       <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-gray-800 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xl font-semibold">الكيتو</h2>
-          <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">صعب</span>
+          <span class="text-xs bg-red-100 text-red-600 dark:bg-red-400/10 dark:text-red-300 px-2 py-1 rounded-full">صعب</span>
         </div>
         <p class="text-gray-600 dark:text-gray-300 mb-4">نظام قليل كتير بالنشويات وعالي بالدهون.</p>
         <p class="text-sm mb-1"><span class="font-semibold">كُل:</span> لحمة، سمك، بيض، جبنة، مكسرات، خضرا ورقية.</p>
@@ -181,7 +194,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-900 dark:bg-black text-gray-400">
+  <footer class="bg-gray-900 dark:bg-gray-950 text-gray-400">
     <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
       <p>&copy; 2026 GreenBite. جميع الحقوق محفوظة.</p>
       <p dir="ltr">Designed &amp; developed by <a href="https://www.instagram.com/rashad_reefi/" target="_blank" rel="noopener" class="text-green-400 font-semibold hover:text-green-300 hover:underline underline-offset-4 transition-colors duration-300" title="Rashad Elreefi على إنستغرام">Rashad Elreefi</a></p>
